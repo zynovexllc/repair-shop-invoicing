@@ -1,0 +1,44 @@
+## Run 22: a first recording, not used. Two jobs, one incomplete and then fixed, then the first form sent again
+SHEET 2 rows, GMAIL 4 drafts, 0 sent
+  RO1042 | READY TO INVOICE | 2.5h | 429.49 | Draft ready in Gmail | 
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 1
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 3
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 22
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 22
+   mail: alex@example.com | Please finish work order RO1043
+
+## Run 23: Google Sheets saves the row, but its answer is lost
+  phone: All done, thank you / Work order RO1046 is with the office. / Total before tax: $321.55
+SHEET 3 rows, GMAIL 5 drafts, 0 sent
+  RO1042 | READY TO INVOICE | 2.5h | 429.49 | Draft ready in Gmail | 
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+  RO1046 | READY TO INVOICE | 1.75h | 321.55 | Draft ready in Gmail | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 1
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 3
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 22
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 22
+   draft: mei.tanaka@example.com | Invoice INV-RO1046 from Maple Street Auto | run 23
+
+## Run 24: Gmail makes the draft, but its answer is lost
+  phone: All done, thank you / Work order RO1047 is with the office. / Total before tax: $152.95
+SHEET 4 rows, GMAIL 6 drafts, 0 sent
+  RO1042 | READY TO INVOICE | 2.5h | 429.49 | Draft ready in Gmail | 
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+  RO1046 | READY TO INVOICE | 1.75h | 321.55 | Draft ready in Gmail | 
+  RO1047 | READY TO INVOICE | 1.25h | 152.95 | Not confirmed. Look in Gmail Drafts for INV-RO1047. If it is not there, clear this cell and it will be made again. | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 1
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 3
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 22
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 22
+   draft: mei.tanaka@example.com | Invoice INV-RO1046 from Maple Street Auto | run 23
+   draft: omar.haddad@example.com | Invoice INV-RO1047 from Maple Street Auto | run 24
+   mail: office@example.com | Check the invoice draft for RO1047
+   mail: alex@example.com | Please finish work order RO1043
+
+## Run 26: the recorded demo (docs/demo.mp4), after emptying the sheet and the test inbox
+SHEET 2 rows, GMAIL 8 drafts in part 3, 0 sent
+  RO1042 | READY TO INVOICE | 2.5h | 429.49 | Draft ready in Gmail
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 26
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 26

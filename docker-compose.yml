@@ -1,0 +1,17 @@
+# A complete local setup: n8n plus Mailpit, a pretend inbox that catches the reminder emails.
+services:
+  n8n:
+    image: n8nio/n8n:3.7.9
+    ports: ["127.0.0.1:5678:5678"]
+    environment:
+      # One job at a time, so two taps on "Send" can never race each other.
+      N8N_CONCURRENCY_PRODUCTION_LIMIT: "1"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./workflow:/workflow:ro
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports: ["127.0.0.1:8025:8025"]
+volumes:
+  n8n_data:

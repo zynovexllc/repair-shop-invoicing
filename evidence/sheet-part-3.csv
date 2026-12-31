@@ -1,0 +1,14 @@
+After run,Work order,Status,What is missing,Received,Technician,Customer,Customer email,Vehicle,Work done,Labor hours,Labor rate,Labor amount,Parts used,Parts amount,Total before tax,Invoice draft,Draft ID,Reminder,Office note
+24,RO1042,READY TO INVOICE,Nothing,2026-12-31 14:19,Sam Rivera,Dana Brooks,dana.brooks@example.com,2016 Honda Civic,Replaced front brake pads and rotors. Changed brake fluid.,2.5,95,237.5,"1 x Front brake pad set @ $48.50 = $48.50
+2 x Brake rotor @ $62.75 = $125.50
+1.5 x Brake fluid (liter) @ $11.99 = $17.99",191.99,429.49,Draft ready in Gmail,1a2cdc30f1b32abd,,
+24,RO1043,READY TO INVOICE,Nothing,2026-12-31 14:24,Alex Chen,Priya Nair,priya.nair@example.com,2019 Ford F-150,Oil change and new cabin filter.,1,95,95,"7 x Engine oil 5W-30 (quart) @ $8.49 = $59.43
+1 x Cabin air filter @ $19.95 = $19.95",79.38,174.38,Draft ready in Gmail,1a2cdc6b68ceddf8,Sent to alex@example.com 2026-12-31 14:21,
+24,RO1046,READY TO INVOICE,Nothing,2026-12-31 14:28,Alex Chen,Mei Tanaka,mei.tanaka@example.com,2018 Toyota Camry,Replaced rear shocks.,1.75,95,166.25,"2 x Rear shock absorber @ $74.95 = $149.90
+4 x Mounting bolt @ $1.35 = $5.40",155.3,321.55,Draft ready in Gmail,1a2cdcab6a155ba1,,
+24,RO1047,READY TO INVOICE,Nothing,2026-12-31 14:31,Alex Chen,Omar Haddad,omar.haddad@example.com,2012 VW Golf,Replaced coolant hose.,1.25,95,118.75,1 x Coolant hose @ $34.20 = $34.20,34.2,152.95,"Not confirmed. Look in Gmail Drafts for INV-RO1047. If it is not there, clear this cell and it will be made again.",,,
+26,RO1042,READY TO INVOICE,Nothing,2026-12-31 14:48,Sam Rivera,Dana Brooks,dana.brooks@example.com,2016 Honda Civic,Replaced front brake pads and rotors. Changed brake fluid.,2.5,95,237.5,"1 x Front brake pad set @ $48.50 = $48.50
+2 x Brake rotor @ $62.75 = $125.50
+1.5 x Brake fluid (liter) @ $11.99 = $17.99",191.99,429.49,Draft ready in Gmail,1a2cddcaf880d05b,,
+26,RO1043,READY TO INVOICE,Nothing,2026-12-31 14:52,Alex Chen,Priya Nair,priya.nair@example.com,2019 Ford F-150,Oil change and new cabin filter.,1,95,95,"7 x Engine oil 5W-30 (quart) @ $8.49 = $59.43
+1 x Cabin air filter @ $19.95 = $19.95",79.38,174.38,Draft ready in Gmail,1a2cde058688568d,Sent to alex@example.com 2026-12-31 14:49,

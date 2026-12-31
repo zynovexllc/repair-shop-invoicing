@@ -1,0 +1,16 @@
+From: jobs@example.com
+To: alex@example.com
+Subject: Please finish work order RO1043
+
+Hi Alex Chen,
+
+Work order RO1043 cannot be billed yet. Still missing:
+
+- Labor hours
+- Part 2 (Cabin air filter): quantity
+
+Open this link. What you already typed is filled in, so just add the rest and send:
+http://localhost:5678/form/job-finished?work_order=RO-1043&technician=Alex%20Chen&customer=Priya%20Nair&customer_email=priya.nair%40example.com&vehicle=2019%20Ford%20F-150&work_done=Oil%20change%20and%20new%20cabin%20filter.&parts_used=Yes%2C%20listed%20below&part_1=Engine%20oil%205W-30%20(quart)&qty_1=7&price_1=8.49&part_2=Cabin%20air%20filter&price_2=19.95
+
+Thank you,
+Maple Street Auto office

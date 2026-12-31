@@ -1,0 +1,93 @@
+## Run 14: the recorded demo. Two jobs, one incomplete and then fixed, then the first form sent again
+SHEET 2 rows, GMAIL 2 drafts, 0 sent
+  RO1042 | READY TO INVOICE | 2.5h | 429.49 | Draft ready in Gmail | 
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 14
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 14
+   mail: alex@example.com | Please finish work order RO1043
+
+## Run 15: work order RO-1042 is sent again with 3.5 hours instead of 2.5
+  phone: The office will check this / Work order RO1042 was already sent with different details. The first version is kept and the office has been shown your change.
+SHEET 2 rows, GMAIL 2 drafts, 0 sent
+  RO1042 | CHECK CHANGE | 2.5h | 429.49 | Draft ready in Gmail | Sent again with different details on 2026-12-31 13:18 by Sam Rivera. Labor hours: 3.5. Parts: 1 x Front brake pad set @ $48.50 = $48.50, 2 x Brake rotor @ $62.75 = $125.50, 1.5 x Brake fluid (liter) @ $11.99 = $17.99. New total: $524.49. The row and the invoice draft still show the first version.
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 14
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 14
+
+## Run 16: two phones send the same new job at the same moment, and Gmail refuses the draft (503)
+  phone: Already received / The office already has work order RO1044. Nothing was added twice.
+  phone: All done, thank you / Work order RO1044 is with the office. / Total before tax: $71.25
+SHEET 3 rows, GMAIL 2 drafts, 0 sent
+  RO1042 | CHECK CHANGE | 2.5h | 429.49 | Draft ready in Gmail | Sent again with different details on 2026-12-31 13:18 by Sam Rivera. Labor hours: 3.5. Parts: 1 x Front brake pad set @ $48.50 = $48.50, 2 x Brake rotor @ $62.75 = $125.50, 1.5 x Brake fluid (liter) @ $11.99 = $17.99. New total: $524.49. The row and the invoice draft still show the first version.
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+  RO1044 | READY TO INVOICE | 0.75h | 71.25 | Not confirmed. Look in Gmail Drafts for INV-RO1044. If it is not there, clear this cell and it will be made again. | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 14
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 14
+   mail: office@example.com | Check the invoice draft for RO1044
+   mail: alex@example.com | Please finish work order RO1043
+
+## Run 17: the office looks, finds no draft, and clears the "Invoice draft" cell
+  edit P4:P4 ok
+SHEET 3 rows, GMAIL 3 drafts, 0 sent
+  RO1042 | CHECK CHANGE | 2.5h | 429.49 | Draft ready in Gmail | Sent again with different details on 2026-12-31 13:18 by Sam Rivera. Labor hours: 3.5. Parts: 1 x Front brake pad set @ $48.50 = $48.50, 2 x Brake rotor @ $62.75 = $125.50, 1.5 x Brake fluid (liter) @ $11.99 = $17.99. New total: $524.49. The row and the invoice draft still show the first version.
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+  RO1044 | READY TO INVOICE | 0.75h | 71.25 | Draft ready in Gmail | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 14
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 14
+   draft: oneil@example.com | Invoice INV-RO1044 from Maple Street Auto | run 17
+
+## Run 18: Google Sheets refuses the first save (503)
+  phone: All done, thank you / Work order RO1045 is with the office. / Total before tax: $237.49
+SHEET 4 rows, GMAIL 4 drafts, 0 sent
+  RO1042 | CHECK CHANGE | 2.5h | 429.49 | Draft ready in Gmail | Sent again with different details on 2026-12-31 13:18 by Sam Rivera. Labor hours: 3.5. Parts: 1 x Front brake pad set @ $48.50 = $48.50, 2 x Brake rotor @ $62.75 = $125.50, 1.5 x Brake fluid (liter) @ $11.99 = $17.99. New total: $524.49. The row and the invoice draft still show the first version.
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+  RO1044 | READY TO INVOICE | 0.75h | 71.25 | Draft ready in Gmail | 
+  RO1045 | READY TO INVOICE | 0.5h | 237.49 | Draft ready in Gmail | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 14
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 14
+   draft: oneil@example.com | Invoice INV-RO1044 from Maple Street Auto | run 17
+   draft: luis.ortega@example.com | Invoice INV-RO1045 from Maple Street Auto | run 18
+
+## Run 19: Google Sheets saves the row, but its answer is lost
+  phone: Problem submitting response / Please try again or contact support if the problem persists
+SHEET 4 rows, GMAIL 4 drafts, 0 sent
+  RO1042 | CHECK CHANGE | 2.5h | 429.49 | Draft ready in Gmail | Sent again with different details on 2026-12-31 13:18 by Sam Rivera. Labor hours: 3.5. Parts: 1 x Front brake pad set @ $48.50 = $48.50, 2 x Brake rotor @ $62.75 = $125.50, 1.5 x Brake fluid (liter) @ $11.99 = $17.99. New total: $524.49. The row and the invoice draft still show the first version.
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+  RO1044 | READY TO INVOICE | 0.75h | 71.25 | Draft ready in Gmail | 
+  RO1045 | READY TO INVOICE | 0.5h | 237.49 | Draft ready in Gmail | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 14
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 14
+   draft: oneil@example.com | Invoice INV-RO1044 from Maple Street Auto | run 17
+   draft: luis.ortega@example.com | Invoice INV-RO1045 from Maple Street Auto | run 18
+
+## Run 20: Gmail makes the draft, but its answer is lost
+  phone: Problem submitting response / Please try again or contact support if the problem persists
+SHEET 4 rows, GMAIL 4 drafts, 0 sent
+  RO1042 | CHECK CHANGE | 2.5h | 429.49 | Draft ready in Gmail | Sent again with different details on 2026-12-31 13:18 by Sam Rivera. Labor hours: 3.5. Parts: 1 x Front brake pad set @ $48.50 = $48.50, 2 x Brake rotor @ $62.75 = $125.50, 1.5 x Brake fluid (liter) @ $11.99 = $17.99. New total: $524.49. The row and the invoice draft still show the first version.
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+  RO1044 | READY TO INVOICE | 0.75h | 71.25 | Draft ready in Gmail | 
+  RO1045 | READY TO INVOICE | 0.5h | 237.49 | Draft ready in Gmail | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 14
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 14
+   draft: oneil@example.com | Invoice INV-RO1044 from Maple Street Auto | run 17
+   draft: luis.ortega@example.com | Invoice INV-RO1045 from Maple Street Auto | run 18
+
+## Run 21: a form the workflow cannot process (work order "---")
+  phone: Problem submitting response / Please try again or contact support if the problem persists
+SHEET 4 rows, GMAIL 4 drafts, 0 sent
+  RO1042 | CHECK CHANGE | 2.5h | 429.49 | Draft ready in Gmail | Sent again with different details on 2026-12-31 13:18 by Sam Rivera. Labor hours: 3.5. Parts: 1 x Front brake pad set @ $48.50 = $48.50, 2 x Brake rotor @ $62.75 = $125.50, 1.5 x Brake fluid (liter) @ $11.99 = $17.99. New total: $524.49. The row and the invoice draft still show the first version.
+  RO1043 | READY TO INVOICE | 1h | 174.38 | Draft ready in Gmail | 
+  RO1044 | READY TO INVOICE | 0.75h | 71.25 | Draft ready in Gmail | 
+  RO1045 | READY TO INVOICE | 0.5h | 237.49 | Draft ready in Gmail | 
+   draft: dana.brooks@example.com | Invoice INV-RO1042 from Maple Street Auto | run 14
+   draft: priya.nair@example.com | Invoice INV-RO1043 from Maple Street Auto | run 14
+   draft: oneil@example.com | Invoice INV-RO1044 from Maple Street Auto | run 17
+   draft: luis.ortega@example.com | Invoice INV-RO1045 from Maple Street Auto | run 18
+   mail: office@example.com | Job form problem: please check
+   mail: office@example.com | Job form problem: please check
+   mail: office@example.com | Job form problem: please check
+   mail: office@example.com | Job form problem: please check
+   mail: office@example.com | Job form problem: please check
+   mail: office@example.com | Job form problem: please check
+   mail: office@example.com | Check the invoice draft for RO1044
+   mail: alex@example.com | Please finish work order RO1043

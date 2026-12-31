@@ -1,0 +1,2344 @@
+{
+  "id": "shopJobToInvoice",
+  "name": "Repair shop: finished job to invoice draft",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Job finished",
+        "formDescription": "Fill this in once, right after the repair. The office can bill it the same day.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Work order number",
+              "fieldName": "work_order",
+              "placeholder": "RO-1042",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Your name",
+              "fieldName": "technician",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Sam Rivera"
+                  },
+                  {
+                    "option": "Alex Chen"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Customer name",
+              "fieldName": "customer"
+            },
+            {
+              "fieldLabel": "Customer email",
+              "fieldName": "customer_email",
+              "placeholder": "name@example.com"
+            },
+            {
+              "fieldLabel": "Vehicle",
+              "fieldName": "vehicle",
+              "placeholder": "2016 Honda Civic"
+            },
+            {
+              "fieldLabel": "Work done",
+              "fieldName": "work_done",
+              "fieldType": "textarea",
+              "placeholder": "What did you fix?"
+            },
+            {
+              "fieldLabel": "Labor hours",
+              "fieldName": "labor_hours",
+              "fieldType": "number",
+              "placeholder": "2.5"
+            },
+            {
+              "fieldLabel": "Parts used?",
+              "fieldName": "parts_used",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes, listed below"
+                  },
+                  {
+                    "option": "No parts on this job"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldType": "html",
+              "elementName": "parts_heading",
+              "html": "<h3>Parts</h3>"
+            },
+            {
+              "fieldLabel": "Part 1",
+              "fieldName": "part_1",
+              "placeholder": "Part name"
+            },
+            {
+              "fieldLabel": "Quantity",
+              "fieldName": "qty_1",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Unit price ($)",
+              "fieldName": "price_1",
+              "fieldType": "number",
+              "placeholder": "0.00"
+            },
+            {
+              "fieldLabel": "Part 2",
+              "fieldName": "part_2",
+              "placeholder": "Part name"
+            },
+            {
+              "fieldLabel": "Quantity",
+              "fieldName": "qty_2",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Unit price ($)",
+              "fieldName": "price_2",
+              "fieldType": "number",
+              "placeholder": "0.00"
+            },
+            {
+              "fieldLabel": "Part 3",
+              "fieldName": "part_3",
+              "placeholder": "Part name"
+            },
+            {
+              "fieldLabel": "Quantity",
+              "fieldName": "qty_3",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Unit price ($)",
+              "fieldName": "price_3",
+              "fieldType": "number",
+              "placeholder": "0.00"
+            },
+            {
+              "fieldLabel": "Part 4",
+              "fieldName": "part_4",
+              "placeholder": "Part name"
+            },
+            {
+              "fieldLabel": "Quantity",
+              "fieldName": "qty_4",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Unit price ($)",
+              "fieldName": "price_4",
+              "fieldType": "number",
+              "placeholder": "0.00"
+            },
+            {
+              "fieldLabel": "Part 5",
+              "fieldName": "part_5",
+              "placeholder": "Part name"
+            },
+            {
+              "fieldLabel": "Quantity",
+              "fieldName": "qty_5",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Unit price ($)",
+              "fieldName": "price_5",
+              "fieldType": "number",
+              "placeholder": "0.00"
+            },
+            {
+              "fieldLabel": "Part 6",
+              "fieldName": "part_6",
+              "placeholder": "Part name"
+            },
+            {
+              "fieldLabel": "Quantity",
+              "fieldName": "qty_6",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Unit price ($)",
+              "fieldName": "price_6",
+              "fieldType": "number",
+              "placeholder": "0.00"
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Send to the office",
+          "customCss": ".inputs-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }\n.inputs-wrapper > * { grid-column: span 2; min-width: 0; }\n.inputs-wrapper > .form-group:has(input[type=number]) { grid-column: span 1; }\n.inputs-wrapper h3 { margin: 8px 0 12px; }",
+          "path": "job-finished"
+        }
+      },
+      "id": "06f587d3-59c3-5314-b54b-3b5f977b8bbe",
+      "name": "Job finished form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.4,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "d87ce983-8b67-50ff-81fb-12a7faf42914"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 2
+            }
+          ]
+        }
+      },
+      "id": "a4156f32-585a-58f7-ad52-ae1b832e9b2f",
+      "name": "Every 2 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        760
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9cedc079-353b-5ac1-bc1d-714489ce12a5",
+      "name": "If anything breaks",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1160
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "includeOtherFields": true,
+        "include": "all",
+        "jsonOutput": "{\n  \"shop_name\": \"Maple Street Auto\",\n  \"labor_rate\": 95,\n  \"part_rows\": 6,\n  \"office_email\": \"office@example.com\",\n  \"from_email\": \"jobs@example.com\",\n  \"technician_emails\": {\n    \"Sam Rivera\": \"sam@example.com\",\n    \"Alex Chen\": \"alex@example.com\"\n  },\n  \"form_link\": \"http://localhost:5678/form/job-finished\",\n  \"sheet_id\": \"PASTE-YOUR-GOOGLE-SHEET-ID-HERE\",\n  \"sheet_tab\": \"Jobs\"\n}",
+        "options": {}
+      },
+      "id": "be94cc26-e1bf-5e4f-99e1-6d957878df93",
+      "name": "Shop settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4bcc91c6-f19e-5473-a814-9a8def115e3a",
+                    "leftValue": "={{ $('Job finished form').isExecuted }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Form sent"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b44511b6-5325-5445-88b8-d9038d28760a",
+                    "leftValue": "={{ $('Every 2 minutes').isExecuted }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Timer"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c3cb2dcd-90ab-5d1f-8a9b-33f40cdd3865",
+                    "leftValue": "={{ $('If anything breaks').isExecuted }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Error"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2c95fe05-d398-576b-8251-9818c751fe9f",
+      "name": "What started this run?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        460,
+        620
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Checks one submitted job form and adds up the bill. All money is rounded to whole cents.\nconst form = $input.first().json;\nconst shop = $('Shop settings').first().json;\n\nconst text = (v) => String(v ?? '').trim();\n// n8n forms send an empty number box as 0, so 0 always counts as \"not filled in\".\nconst number = (v) => Number(text(v)) || null;\nconst cents = (v) => Math.round(Number((v * 100).toFixed(6)));\nconst money = (c) => (c / 100).toFixed(2);\n\nconst missing = [];\nconst need = (value, name) => { if (!value) missing.push(name); return value; };\n\n// \"RO-1042\", \"ro 1042\" and \"RO1042\" are the same job.\nconst workOrder = text(form.work_order).toUpperCase().replace(/[^A-Z0-9]/g, '');\nif (!workOrder) throw new Error('The work order number has no letters or digits in it.');\n\nconst customer = need(text(form.customer), 'Customer name');\nconst email = need(text(form.customer_email), 'Customer email');\nif (email && !/^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+$/.test(email)) missing.push('Customer email (this one looks wrong)');\nconst vehicle = need(text(form.vehicle), 'Vehicle');\nconst workDone = need(text(form.work_done), 'Work done');\n\nconst hours = number(form.labor_hours);\nif (hours === null) missing.push('Labor hours');\nelse if (!(hours > 0)) missing.push('Labor hours (must be more than 0)');\n\nconst parts = [];\nfor (let i = 1; i <= shop.part_rows; i++) {\n  const name = text(form[`part_${i}`]);\n  const qty = number(form[`qty_${i}`]);\n  const price = number(form[`price_${i}`]);\n  if (!name && qty === null && price === null) continue;\n  const label = `Part ${i}${name ? ` (${name})` : ''}`;\n  if (!name) missing.push(`${label}: name`);\n  if (qty === null) missing.push(`${label}: quantity`);\n  else if (!(qty > 0)) missing.push(`${label}: quantity (must be more than 0)`);\n  if (price === null) missing.push(`${label}: unit price`);\n  else if (!(price > 0)) missing.push(`${label}: unit price (must be more than 0)`);\n  parts.push({ name, qty, price });\n}\n\nconst partsAnswer = text(form.parts_used);\nif (!partsAnswer) missing.push('Parts used: yes or no');\nelse if (partsAnswer.startsWith('Yes') && !parts.length) missing.push('The parts list');\nelse if (partsAnswer.startsWith('No') && parts.length) missing.push('Parts used says \"No\", but parts are listed');\n\nconst complete = missing.length === 0;\nlet laborCents = 0;\nlet partsCents = 0;\nconst lines = parts.map((p) => {\n  const known = p.qty > 0 && p.price > 0;\n  const line = known ? cents(p.qty * p.price) : 0;\n  partsCents += line;\n  const price = p.price === null ? '?' : `$${cents(p.price) / 100 === p.price ? p.price.toFixed(2) : p.price}`;\n  return `${p.qty ?? '?'} x ${p.name || '?'} @ ${price} = ${known ? `$${money(line)}` : '?'}`;\n});\nif (complete) laborCents = cents(hours * shop.labor_rate);\n\n// The same answers sent twice give the same text, which is how a repeat is recognised.\nconst originalEntry = JSON.stringify({ customer, email, vehicle, workDone, hours, partsAnswer, parts });\n\nconst fields = ['work_order', 'technician', 'customer', 'customer_email', 'vehicle', 'work_done', 'labor_hours', 'parts_used'];\nfor (let i = 1; i <= shop.part_rows; i++) fields.push(`part_${i}`, `qty_${i}`, `price_${i}`);\nconst prefill = fields.filter((f) => !['', '0'].includes(text(form[f])))\n  .map((f) => `${f}=${encodeURIComponent(text(form[f]))}`).join('&');\n\nreturn [{ json: {\n  work_order: workOrder,\n  status: complete ? 'READY TO INVOICE' : 'MISSING INFO',\n  complete,\n  missing: complete ? 'Nothing' : missing.join('; '),\n  missing_list: missing.map((m) => `- ${m}`).join('\\n'),\n  technician: text(form.technician),\n  technician_email: shop.technician_emails[text(form.technician)] || shop.office_email,\n  customer, customer_email: email, vehicle, work_done: workDone,\n  labor_hours: hours ?? '',\n  labor_rate: shop.labor_rate,\n  labor_amount: complete ? laborCents / 100 : '',\n  parts_text: lines.join('\\n') || (partsAnswer.startsWith('No') ? 'No parts' : ''),\n  parts_amount: complete ? partsCents / 100 : '',\n  total: complete ? (laborCents + partsCents) / 100 : '',\n  original_entry: originalEntry,\n  fix_link: `${shop.form_link}?${prefill}`,\n} }];\n"
+      },
+      "id": "7ae146bd-a482-56f1-b1be-ad8f424dacce",
+      "name": "Check the form and add up the bill",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Shop settings').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Shop settings').first().json.sheet_tab }}"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Work order",
+              "lookupValue": "={{ $json.work_order }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1d9ed6db-a56b-54c1-b030-1bcf61a56217",
+      "name": "Look up this work order",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        940,
+        300
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d12646b7-9f54-5c7a-8aaf-100f9b19283f",
+                    "leftValue": "={{ !(!!$json['Work order'] && $json.Status !== 'MISSING INFO') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "New or was incomplete"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "394fd103-3c04-5065-94aa-6c0f08ba998a",
+                    "leftValue": "={{ !!$json['Work order'] && $json.Status !== 'MISSING INFO' && $json['Original entry'] === $('Check the form and add up the bill').first().json.original_entry }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Same form again"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5d9f7382-95e8-507a-b8af-9390ffc3f4d5",
+                    "leftValue": "={{ !!$json['Work order'] && $json.Status !== 'MISSING INFO' && !($json['Original entry'] === $('Check the form and add up the bill').first().json.original_entry) }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Different figures"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6cf66800-a6bc-5e97-9f50-28de115079bc",
+      "name": "New, repeat or changed?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1160,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Shop settings').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Shop settings').first().json.sheet_tab }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Work order": "={{ $('Check the form and add up the bill').first().json.work_order }}",
+            "Status": "={{ $('Check the form and add up the bill').first().json.status }}",
+            "What is missing": "={{ $('Check the form and add up the bill').first().json.missing }}",
+            "Received": "={{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+            "Technician": "={{ $('Check the form and add up the bill').first().json.technician }}",
+            "Customer": "={{ $('Check the form and add up the bill').first().json.customer }}",
+            "Customer email": "={{ $('Check the form and add up the bill').first().json.customer_email }}",
+            "Vehicle": "={{ $('Check the form and add up the bill').first().json.vehicle }}",
+            "Work done": "={{ $('Check the form and add up the bill').first().json.work_done }}",
+            "Labor hours": "={{ $('Check the form and add up the bill').first().json.labor_hours }}",
+            "Labor rate": "={{ $('Check the form and add up the bill').first().json.labor_rate }}",
+            "Labor amount": "={{ $('Check the form and add up the bill').first().json.labor_amount }}",
+            "Parts used": "={{ $('Check the form and add up the bill').first().json.parts_text }}",
+            "Parts amount": "={{ $('Check the form and add up the bill').first().json.parts_amount }}",
+            "Total before tax": "={{ $('Check the form and add up the bill').first().json.total }}",
+            "Invoice draft": "={{ $('Check the form and add up the bill').first().json.complete ? 'Being prepared' : 'On hold' }}",
+            "Original entry": "={{ $('Check the form and add up the bill').first().json.original_entry }}"
+          },
+          "matchingColumns": [
+            "Work order"
+          ],
+          "schema": [
+            {
+              "id": "Work order",
+              "displayName": "Work order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "What is missing",
+              "displayName": "What is missing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Technician",
+              "displayName": "Technician",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer",
+              "displayName": "Customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Customer email",
+              "displayName": "Customer email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Vehicle",
+              "displayName": "Vehicle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Work done",
+              "displayName": "Work done",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Labor hours",
+              "displayName": "Labor hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Labor rate",
+              "displayName": "Labor rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Labor amount",
+              "displayName": "Labor amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Parts used",
+              "displayName": "Parts used",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Parts amount",
+              "displayName": "Parts amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Total before tax",
+              "displayName": "Total before tax",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Invoice draft",
+              "displayName": "Invoice draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Draft ID",
+              "displayName": "Draft ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder",
+              "displayName": "Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Office note",
+              "displayName": "Office note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Original entry",
+              "displayName": "Original entry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "c6277a70-3f1e-5b28-8c1d-6d82665afc17",
+      "name": "Save the job row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1400,
+        140
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8d9e1ef1-b87a-5f89-a3b0-1593b1526f53",
+              "leftValue": "={{ !$('Check the form and add up the bill').first().json.complete }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "628646ca-7e34-514c-911f-a3b9d6e00106",
+      "name": "Anything missing?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1620,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Shop settings').first().json.from_email }}",
+        "toEmail": "={{ $('Check the form and add up the bill').first().json.technician_email }}",
+        "subject": "=Please finish work order {{ $('Check the form and add up the bill').first().json.work_order }}",
+        "emailFormat": "text",
+        "text": "=Hi {{ $('Check the form and add up the bill').first().json.technician }},\n\nWork order {{ $('Check the form and add up the bill').first().json.work_order }} cannot be billed yet. Still missing:\n\n{{ $('Check the form and add up the bill').first().json.missing_list }}\n\nOpen this link. What you already typed is filled in, so just add the rest and send:\n{{ $('Check the form and add up the bill').first().json.fix_link }}\n\nThank you,\n{{ $('Shop settings').first().json.shop_name }} office",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "ad0ac28c-27f7-508d-8d67-d89ea21b2101",
+      "name": "Remind the technician",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1840,
+        40
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Shop settings').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Shop settings').first().json.sheet_tab }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Work order": "={{ $('Check the form and add up the bill').first().json.work_order }}",
+            "Reminder": "={{ $json.error ? 'NOT SENT, please call ' + $('Check the form and add up the bill').first().json.technician : 'Sent to ' + $('Check the form and add up the bill').first().json.technician_email + ' ' + $now.toFormat('yyyy-MM-dd HH:mm') }}"
+          },
+          "matchingColumns": [
+            "Work order"
+          ],
+          "schema": [
+            {
+              "id": "Work order",
+              "displayName": "Work order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What is missing",
+              "displayName": "What is missing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Technician",
+              "displayName": "Technician",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Customer",
+              "displayName": "Customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Customer email",
+              "displayName": "Customer email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Vehicle",
+              "displayName": "Vehicle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Work done",
+              "displayName": "Work done",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor hours",
+              "displayName": "Labor hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor rate",
+              "displayName": "Labor rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor amount",
+              "displayName": "Labor amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Parts used",
+              "displayName": "Parts used",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Parts amount",
+              "displayName": "Parts amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Total before tax",
+              "displayName": "Total before tax",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Invoice draft",
+              "displayName": "Invoice draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Draft ID",
+              "displayName": "Draft ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder",
+              "displayName": "Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Office note",
+              "displayName": "Office note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Original entry",
+              "displayName": "Original entry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "8eb086a3-fdd5-51cd-bcef-d9a8bc82fb84",
+      "name": "Write down the reminder",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2060,
+        40
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Almost done",
+        "completionMessage": "=Work order {{ $('Check the form and add up the bill').first().json.work_order }} is saved, but the office cannot bill it yet.\n\nStill missing:\n{{ $('Check the form and add up the bill').first().json.missing_list }}\n\n<a href=\"{{ $('Check the form and add up the bill').first().json.fix_link.replaceAll('&', '&amp;') }}\">Add the missing details</a>",
+        "options": {}
+      },
+      "id": "4f319923-9737-51d2-8eb9-68b17af75891",
+      "name": "Tell them what is missing",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        2280,
+        40
+      ],
+      "webhookId": "4f319923-9737-51d2-8eb9-68b17af75891"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "All done, thank you",
+        "completionMessage": "=Work order {{ $('Check the form and add up the bill').first().json.work_order }} is with the office.\nTotal before tax: ${{ $('Check the form and add up the bill').first().json.total.toFixed(2) }}",
+        "options": {}
+      },
+      "id": "e167a204-33d1-5639-8a4c-12d3b780fcde",
+      "name": "Tell them it is done",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        240
+      ],
+      "webhookId": "e167a204-33d1-5639-8a4c-12d3b780fcde"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Already received",
+        "completionMessage": "=The office already has work order {{ $('Check the form and add up the bill').first().json.work_order }}. Nothing was added twice.",
+        "options": {}
+      },
+      "id": "69951b42-c9cf-5b58-af43-05e9ac76e122",
+      "name": "Tell them it was already received",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        320
+      ],
+      "webhookId": "69951b42-c9cf-5b58-af43-05e9ac76e122"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Shop settings').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Shop settings').first().json.sheet_tab }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Work order": "={{ $('Check the form and add up the bill').first().json.work_order }}",
+            "Status": "CHECK CHANGE",
+            "Office note": "={{ 'Sent again with different details on ' + $now.toFormat('yyyy-MM-dd HH:mm') + ' by ' + $('Check the form and add up the bill').first().json.technician + '. Labor hours: ' + $('Check the form and add up the bill').first().json.labor_hours + '. Parts: ' + $('Check the form and add up the bill').first().json.parts_text.replaceAll('\\n', ', ') + '. New total: ' + ($('Check the form and add up the bill').first().json.total === '' ? 'incomplete' : '$' + $('Check the form and add up the bill').first().json.total.toFixed(2)) + '. The row and the invoice draft still show the first version.' }}"
+          },
+          "matchingColumns": [
+            "Work order"
+          ],
+          "schema": [
+            {
+              "id": "Work order",
+              "displayName": "Work order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "What is missing",
+              "displayName": "What is missing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Technician",
+              "displayName": "Technician",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Customer",
+              "displayName": "Customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Customer email",
+              "displayName": "Customer email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Vehicle",
+              "displayName": "Vehicle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Work done",
+              "displayName": "Work done",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor hours",
+              "displayName": "Labor hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor rate",
+              "displayName": "Labor rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor amount",
+              "displayName": "Labor amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Parts used",
+              "displayName": "Parts used",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Parts amount",
+              "displayName": "Parts amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Total before tax",
+              "displayName": "Total before tax",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Invoice draft",
+              "displayName": "Invoice draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Draft ID",
+              "displayName": "Draft ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder",
+              "displayName": "Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Office note",
+              "displayName": "Office note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Original entry",
+              "displayName": "Original entry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "8fbda6cf-6397-5a49-853a-f085c5781ea0",
+      "name": "Flag the change for the office",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1400,
+        500
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "The office will check this",
+        "completionMessage": "=Work order {{ $('Check the form and add up the bill').first().json.work_order }} was already sent with different details. The first version is kept and the office has been shown your change.",
+        "options": {}
+      },
+      "id": "936a14a4-e3b7-5601-8a3c-9f08a5893653",
+      "name": "Tell them the office will check",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1620,
+        500
+      ],
+      "webhookId": "936a14a4-e3b7-5601-8a3c-9f08a5893653"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Shop settings').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Shop settings').first().json.sheet_tab }}"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "READY TO INVOICE"
+            }
+          ]
+        },
+        "options": {
+          "returnAllMatches": "returnAllMatches"
+        }
+      },
+      "id": "8dc7c389-97b7-5d56-b3a9-0755e9925429",
+      "name": "Find jobs ready to invoice",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        760
+      ],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "62c7f79c-82b6-5aab-8375-33d4a2620d20",
+              "leftValue": "={{ !!$json['Work order'] && !$json['Draft ID'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "2a79b60f-8b67-5ebd-bfe8-aa2abd5b320f",
+              "leftValue": "={{ ['', 'Being prepared'].includes($json['Invoice draft'] || '') }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "ebbb31a0-e593-5cf7-8bc0-cdf7375301ec",
+              "leftValue": "={{ !!$json['Customer email'] && Number($json['Total before tax']) > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e3327d9f-1f95-5630-801b-5443c1bfc5ef",
+      "name": "Complete and no draft yet",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        940,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "8bc53708-1560-5456-bc59-3f38fb6e0cbf",
+      "name": "One job at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1160,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Shop settings').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Shop settings').first().json.sheet_tab }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Work order": "={{ $('One job at a time').item.json['Work order'] }}",
+            "Invoice draft": "=Not confirmed. Look in Gmail Drafts for INV-{{ $('One job at a time').item.json['Work order'] }}. If it is not there, clear this cell and it will be made again."
+          },
+          "matchingColumns": [
+            "Work order"
+          ],
+          "schema": [
+            {
+              "id": "Work order",
+              "displayName": "Work order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What is missing",
+              "displayName": "What is missing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Technician",
+              "displayName": "Technician",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Customer",
+              "displayName": "Customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Customer email",
+              "displayName": "Customer email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Vehicle",
+              "displayName": "Vehicle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Work done",
+              "displayName": "Work done",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor hours",
+              "displayName": "Labor hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor rate",
+              "displayName": "Labor rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor amount",
+              "displayName": "Labor amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Parts used",
+              "displayName": "Parts used",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Parts amount",
+              "displayName": "Parts amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Total before tax",
+              "displayName": "Total before tax",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Invoice draft",
+              "displayName": "Invoice draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Draft ID",
+              "displayName": "Draft ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder",
+              "displayName": "Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Office note",
+              "displayName": "Office note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Original entry",
+              "displayName": "Original entry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "8d0709ed-bbc0-57f9-b6fe-699399aed166",
+      "name": "Mark the row before making the draft",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1400,
+        780
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "=Invoice INV-{{ $('One job at a time').item.json['Work order'] }} from {{ $('Shop settings').first().json.shop_name }}",
+        "emailType": "text",
+        "message": "=Hello {{ $('One job at a time').item.json.Customer }},\n\nYour {{ $('One job at a time').item.json.Vehicle }} is ready. This is the bill for work order {{ $('One job at a time').item.json['Work order'] }}.\n\nWork done:\n{{ $('One job at a time').item.json['Work done'] }}\n\nLabor:\n{{ $('One job at a time').item.json['Labor hours'] }} hours x ${{ Number($('One job at a time').item.json['Labor rate']).toFixed(2) }} = ${{ Number($('One job at a time').item.json['Labor amount']).toFixed(2) }}\n\nParts:\n{{ $('One job at a time').item.json['Parts used'] }}\nParts total: ${{ Number($('One job at a time').item.json['Parts amount']).toFixed(2) }}\n\nTotal before tax: ${{ Number($('One job at a time').item.json['Total before tax']).toFixed(2) }}\n\nThank you,\n{{ $('Shop settings').first().json.shop_name }}",
+        "options": {
+          "sendTo": "={{ $('One job at a time').item.json['Customer email'] }}"
+        }
+      },
+      "id": "d339b001-8e31-549f-8810-869e598f9f7e",
+      "name": "Write the invoice draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1640,
+        780
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Shop settings').first().json.sheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Shop settings').first().json.sheet_tab }}"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Work order": "={{ $('One job at a time').item.json['Work order'] }}",
+            "Invoice draft": "Draft ready in Gmail",
+            "Draft ID": "={{ $json.message?.id || $json.id }}"
+          },
+          "matchingColumns": [
+            "Work order"
+          ],
+          "schema": [
+            {
+              "id": "Work order",
+              "displayName": "Work order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "What is missing",
+              "displayName": "What is missing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Received",
+              "displayName": "Received",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Technician",
+              "displayName": "Technician",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Customer",
+              "displayName": "Customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Customer email",
+              "displayName": "Customer email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Vehicle",
+              "displayName": "Vehicle",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Work done",
+              "displayName": "Work done",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor hours",
+              "displayName": "Labor hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor rate",
+              "displayName": "Labor rate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Labor amount",
+              "displayName": "Labor amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Parts used",
+              "displayName": "Parts used",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Parts amount",
+              "displayName": "Parts amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Total before tax",
+              "displayName": "Total before tax",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Invoice draft",
+              "displayName": "Invoice draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Draft ID",
+              "displayName": "Draft ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reminder",
+              "displayName": "Reminder",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Office note",
+              "displayName": "Office note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Original entry",
+              "displayName": "Original entry",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "361ef200-d93f-575f-89e3-6449a8d248a3",
+      "name": "Record the draft in the sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1880,
+        740
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Shop settings').first().json.from_email }}",
+        "toEmail": "={{ $('Shop settings').first().json.office_email }}",
+        "subject": "=Check the invoice draft for {{ $('One job at a time').item.json['Work order'] }}",
+        "emailFormat": "text",
+        "text": "=Gmail did not confirm the invoice draft for work order {{ $('One job at a time').item.json['Work order'] }}.\n\n1. Look in Gmail Drafts for INV-{{ $('One job at a time').item.json['Work order'] }}.\n2. If it is there, nothing else is needed.\n3. If it is not there, clear the \"Invoice draft\" cell in that row. A new draft is made within 2 minutes.\n\nIt was not retried automatically, so the customer can never get two invoices.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "1c058a16-27b4-585d-88e7-b3c59d7d43d6",
+      "name": "Ask the office to check this one",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1880,
+        940
+      ],
+      "onError": "continueRegularOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Shop settings').first().json.from_email }}",
+        "toEmail": "={{ $('Shop settings').first().json.office_email }}",
+        "subject": "Job form problem: please check",
+        "emailFormat": "text",
+        "text": "=The job form workflow stopped at the step \"{{ $json.execution.lastNodeExecuted }}\".\n\nProblem: {{ $json.execution.error.message }}\n\nIf a technician was sending a form, ask them to send it again. Sending twice is safe.\nDetails: {{ $json.execution.url }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "32d6753f-52a3-59a6-b5a8-73b5d67783b4",
+      "name": "Tell the office something broke",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        720,
+        1160
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "content": "## Start here\n1. Open **Shop settings**: put in your sheet ID, labor rate, emails and form link.\n2. Pick your Google Sheets, Gmail and SMTP accounts on the nodes that show a warning.\n3. Publish, then open the form on a phone.",
+        "height": 300,
+        "width": 480,
+        "color": 4
+      },
+      "id": "10f8da8d-5ab8-574e-996b-6db6937d3ea8",
+      "name": "Note start",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. A technician sends the form\nThe bill is added up and saved as one row. If something is missing, the technician is told on screen and by email, and the row is kept out of invoicing.",
+        "height": 740,
+        "width": 1800,
+        "color": 7
+      },
+      "id": "4f6ea401-e17f-55d1-884f-5bd9e9c28e5c",
+      "name": "Note intake",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Every 2 minutes: prepare invoice drafts\nOnly complete rows without a draft. Drafts are never sent: a person does that in Gmail.",
+        "height": 420,
+        "width": 1800,
+        "color": 7
+      },
+      "id": "1ddfdaa9-db79-5d8e-afd0-0f4673e8812e",
+      "name": "Note billing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        690
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. If a step fails, the office gets an email",
+        "height": 220,
+        "width": 1100,
+        "color": 7
+      },
+      "id": "af258550-7e84-5109-8ff7-543c4c2afeeb",
+      "name": "Note error",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        1100
+      ]
+    }
+  ],
+  "connections": {
+    "Job finished form": {
+      "main": [
+        [
+          {
+            "node": "Shop settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every 2 minutes": {
+      "main": [
+        [
+          {
+            "node": "Shop settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If anything breaks": {
+      "main": [
+        [
+          {
+            "node": "Shop settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shop settings": {
+      "main": [
+        [
+          {
+            "node": "What started this run?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What started this run?": {
+      "main": [
+        [
+          {
+            "node": "Check the form and add up the bill",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find jobs ready to invoice",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tell the office something broke",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the form and add up the bill": {
+      "main": [
+        [
+          {
+            "node": "Look up this work order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look up this work order": {
+      "main": [
+        [
+          {
+            "node": "New, repeat or changed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New, repeat or changed?": {
+      "main": [
+        [
+          {
+            "node": "Save the job row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tell them it was already received",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag the change for the office",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save the job row": {
+      "main": [
+        [
+          {
+            "node": "Anything missing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything missing?": {
+      "main": [
+        [
+          {
+            "node": "Remind the technician",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tell them it is done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remind the technician": {
+      "main": [
+        [
+          {
+            "node": "Write down the reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write down the reminder": {
+      "main": [
+        [
+          {
+            "node": "Tell them what is missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flag the change for the office": {
+      "main": [
+        [
+          {
+            "node": "Tell them the office will check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find jobs ready to invoice": {
+      "main": [
+        [
+          {
+            "node": "Complete and no draft yet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Complete and no draft yet": {
+      "main": [
+        [
+          {
+            "node": "One job at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One job at a time": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Mark the row before making the draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark the row before making the draft": {
+      "main": [
+        [
+          {
+            "node": "Write the invoice draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the invoice draft": {
+      "main": [
+        [
+          {
+            "node": "Record the draft in the sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask the office to check this one",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record the draft in the sheet": {
+      "main": [
+        [
+          {
+            "node": "One job at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the office to check this one": {
+      "main": [
+        [
+          {
+            "node": "One job at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago",
+    "saveManualExecutions": true
+  },
+  "pinData": {}
+}

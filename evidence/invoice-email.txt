@@ -1,0 +1,50 @@
+To: dana.brooks@example.com
+Subject: Invoice INV-RO1042 from Maple Street Auto
+Gmail label: DRAFT
+
+Hello Dana Brooks,
+
+Your 2016 Honda Civic is ready. This is the bill for work order RO1042.
+
+Work done:
+Replaced front brake pads and rotors. Changed brake fluid.
+
+Labor:
+2.5 hours x $95.00 = $237.50
+
+Parts:
+1 x Front brake pad set @ $48.50 = $48.50
+2 x Brake rotor @ $62.75 = $125.50
+1.5 x Brake fluid (liter) @ $11.99 = $17.99
+Parts total: $191.99
+
+Total before tax: $429.49
+
+Thank you,
+Maple Street Auto
+
+----------------------------------------
+
+To: priya.nair@example.com
+Subject: Invoice INV-RO1043 from Maple Street Auto
+Gmail label: DRAFT
+
+Hello Priya Nair,
+
+Your 2019 Ford F-150 is ready. This is the bill for work order RO1043.
+
+Work done:
+Oil change and new cabin filter.
+
+Labor:
+1 hours x $95.00 = $95.00
+
+Parts:
+7 x Engine oil 5W-30 (quart) @ $8.49 = $59.43
+1 x Cabin air filter @ $19.95 = $19.95
+Parts total: $79.38
+
+Total before tax: $174.38
+
+Thank you,
+Maple Street Auto

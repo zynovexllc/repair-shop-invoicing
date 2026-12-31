@@ -1,0 +1,95 @@
+{
+  "passed": false,
+  "broken": "missing-info-stop",
+  "failed": [
+    "amounts-right",
+    "incomplete-told",
+    "incomplete-on-hold",
+    "incomplete-no-draft",
+    "completed-later",
+    "one-draft-per-job"
+  ],
+  "checks": [
+    {
+      "id": "row-complete",
+      "title": "The office sheet has a complete row right after sending",
+      "ok": true,
+      "found": "RO1042: READY TO INVOICE, saved within 1 s"
+    },
+    {
+      "id": "amounts-right",
+      "title": "Labor, parts and total are right in the sheet and in the draft",
+      "ok": false,
+      "found": "Wrong: RO1043, RO1044"
+    },
+    {
+      "id": "incomplete-told",
+      "title": "The technician is told what is missing, on the phone and by email",
+      "ok": false,
+      "found": "No reminder email"
+    },
+    {
+      "id": "incomplete-on-hold",
+      "title": "An incomplete job is not in the ready list",
+      "ok": false,
+      "found": "RO1043: READY TO INVOICE"
+    },
+    {
+      "id": "incomplete-no-draft",
+      "title": "An incomplete job gets no invoice draft",
+      "ok": false,
+      "found": "1 drafts for RO1043 when RO1042 got its draft"
+    },
+    {
+      "id": "completed-later",
+      "title": "Once completed from the link, the job becomes ready and gets its draft",
+      "ok": false,
+      "found": "RO1043: CHECK CHANGE"
+    },
+    {
+      "id": "draft-ready",
+      "title": "The invoice draft is addressed to the customer and ready within 3 minutes",
+      "ok": true,
+      "found": "RO1042 after 118 s"
+    },
+    {
+      "id": "one-row-per-job",
+      "title": "Sending a form again does not add a row",
+      "ok": true,
+      "found": "RO1042: 1, RO1043: 1, RO1044: 1"
+    },
+    {
+      "id": "one-draft-per-job",
+      "title": "Sending a form again, or waiting longer, does not make a second draft",
+      "ok": false,
+      "found": "RO1042: 1, RO1043: 1, RO1044: 0"
+    },
+    {
+      "id": "change-flagged",
+      "title": "A changed repeat is left for the office to decide",
+      "ok": true,
+      "found": "RO1044: CHECK CHANGE"
+    },
+    {
+      "id": "nothing-sent",
+      "title": "No invoice is sent. A person does that",
+      "ok": true,
+      "found": "0 sent"
+    },
+    {
+      "id": "no-errors",
+      "title": "Nothing failed along the way",
+      "ok": true,
+      "found": "0 refused calls, 0 problem emails"
+    }
+  ],
+  "facts": {
+    "Forms sent": 7,
+    "Rows in the sheet": 3,
+    "Invoice drafts": 2,
+    "Invoices sent": 0,
+    "Seconds from sending RO-1042 to its row": 1,
+    "Seconds from sending RO-1042 to its draft": 118,
+    "Calls to the pretend Google": 50
+  }
+}

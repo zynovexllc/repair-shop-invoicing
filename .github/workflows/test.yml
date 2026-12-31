@@ -1,0 +1,51 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: Demo passes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the arithmetic
+        run: docker run --rm -v "$PWD:/repo:ro" -w /repo node:24.24.0-bookworm-slim node --test
+      - name: Run the demo
+        run: ./demo.sh
+      - name: Show the report
+        if: always()
+        run: cat reports/demo.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: report-demo
+          path: reports/demo.*
+
+  broken-on-purpose:
+    name: Checks notice a missing ${{ matrix.protection }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        protection: [duplicate-guard, missing-info-stop, draft-memory]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run a damaged copy, which must fail
+        run: ./demo/must-fail.sh "${{ matrix.protection }}"
+      - name: Show the report
+        if: always()
+        run: cat "reports/without-${{ matrix.protection }}.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: report-without-${{ matrix.protection }}
+          path: reports/without-*

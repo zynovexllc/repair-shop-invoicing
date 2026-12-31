@@ -1,0 +1,51 @@
+# The whole demo: real n8n, a pretend Google, a test inbox, and the checks. Start it with ./demo.sh
+services:
+  certs:
+    image: alpine/openssl:3.5.10
+    entrypoint: ["sh", "/repo/demo/make-certs.sh"]
+    volumes: ["..:/repo:ro", "certs:/certs"]
+
+  google:
+    image: node:24.24.0-bookworm-slim
+    command: ["node", "/repo/demo/fake-google.js"]
+    init: true
+    volumes: ["..:/repo:ro", "certs:/certs:ro"]
+    networks:
+      default:
+        # Inside this private network only, Google's addresses lead to the pretend Google.
+        aliases: [sheets.googleapis.com, gmail.googleapis.com, www.googleapis.com]
+    depends_on:
+      certs: { condition: service_completed_successfully }
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+
+  n8n:
+    image: n8nio/n8n:3.7.9
+    entrypoint: ["sh", "/repo/demo/start-n8n.sh"]
+    init: true
+    environment:
+      BREAK: ${BREAK:-}
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+      N8N_CONCURRENCY_PRODUCTION_LIMIT: "1"
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+      WEBHOOK_URL: http://n8n:5678/
+    volumes: ["..:/repo:ro", "certs:/certs:ro"]
+    depends_on:
+      certs: { condition: service_completed_successfully }
+      google: { condition: service_started }
+      mailpit: { condition: service_started }
+
+  check:
+    image: node:24.24.0-bookworm-slim
+    command: ["node", "/repo/demo/check.js"]
+    init: true
+    environment:
+      BREAK: ${BREAK:-}
+    volumes: ["..:/repo:ro"]
+    depends_on:
+      n8n: { condition: service_started }
+
+volumes:
+  certs:
