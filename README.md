@@ -6,9 +6,11 @@
 
 A technician fills in one form on a phone. A minute or two later the office has a complete row in its Google Sheet and an invoice email waiting in Gmail Drafts. A person reads the draft and presses Send.
 
-Built with [n8n](https://n8n.io), Google Sheets and Gmail.
+https://github.com/user-attachments/assets/00d5349b-b4e9-45b3-9450-ab00593fe20a
 
-[Watch the demo](docs/demo.mp4) (2 minutes, English captions, waiting time cut).
+*Two-minute screen recording with English captions; waiting time is cut. The form runs in real n8n, and the sheet and the drafts are read back live from Google Sheets and Gmail. [Video file](docs/demo.mp4).*
+
+Built with [n8n](https://n8n.io), Google Sheets and Gmail.
 
 ![The form, the office sheet, the Gmail drafts and the reminder email](docs/overview.png)
 
