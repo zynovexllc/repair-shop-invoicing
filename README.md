@@ -8,7 +8,7 @@ A technician fills in one form on a phone. A minute or two later the office has 
 
 Built with [n8n](https://n8n.io), Google Sheets and Gmail.
 
-https://github.com/user-attachments/assets/00d5349b-b4e9-45b3-9450-ab00593fe20a
+https://github.com/user-attachments/assets/4623c9e4-a950-4d30-adf3-9129500ea0d0
 
 *Two-minute screen recording with English captions; waiting and some typing are cut or sped up. The form runs in real n8n, and the sheet and the drafts are read live from Google Sheets and Gmail. [Video file](docs/demo.mp4).*
 
