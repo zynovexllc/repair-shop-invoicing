@@ -4,9 +4,11 @@
   "failed": [
     "amounts-right",
     "incomplete-told",
+    "link-whole",
     "incomplete-on-hold",
     "incomplete-no-draft",
     "completed-later",
+    "hour-wording",
     "one-draft-per-job"
   ],
   "checks": [
@@ -27,6 +29,12 @@
       "title": "The technician is told what is missing, on the phone and by email",
       "ok": false,
       "found": "No reminder email"
+    },
+    {
+      "id": "link-whole",
+      "title": "The link in the reminder works as a whole, also when a part name has brackets",
+      "ok": false,
+      "found": "No link"
     },
     {
       "id": "incomplete-on-hold",
@@ -51,6 +59,12 @@
       "title": "The invoice draft is addressed to the customer and ready within 3 minutes",
       "ok": true,
       "found": "RO1042 after 118 s"
+    },
+    {
+      "id": "hour-wording",
+      "title": "The draft says \"1 hour\" and \"2.5 hours\"",
+      "ok": false,
+      "found": "2.5 hours x $95.00 = $237.50; hours x $95.00 = $0.00"
     },
     {
       "id": "one-row-per-job",

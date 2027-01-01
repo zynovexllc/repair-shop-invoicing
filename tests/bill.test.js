@@ -46,3 +46,11 @@ test('every missing detail is named and no total is shown', () => {
 test('the same job number is recognised however it is typed', () => {
   for (const w of ['RO-1042', 'ro 1042', 'RO1042']) assert.equal(bill({ ...job, work_order: w }).work_order, 'RO1042');
 });
+
+test('a part name with brackets does not cut the reminder link short', () => {
+  const sent = { ...job, labor_hours: 0, part_1: "Engine oil (quart) *5W-30* 'A' !", work_done: 'Oil change (synthetic)' };
+  const link = bill(sent).fix_link;
+  assert.doesNotMatch(link, /[!'()*\s]/);
+  const opened = Object.fromEntries(new URL(link).searchParams);
+  for (const name of ['part_1', 'work_done', 'part_3', 'price_3']) assert.equal(opened[name], String(sent[name]));
+});

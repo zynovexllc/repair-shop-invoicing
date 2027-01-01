@@ -7,7 +7,7 @@ Hello Dana Brooks,
 Your 2016 Honda Civic is ready. This is the bill for work order RO1042.
 
 Work done:
-Replaced front brake pads and rotors. Changed brake fluid.
+Replaced front brake pads and rotors
 
 Labor:
 2.5 hours x $95.00 = $237.50
@@ -34,13 +34,13 @@ Hello Priya Nair,
 Your 2019 Ford F-150 is ready. This is the bill for work order RO1043.
 
 Work done:
-Oil change and new cabin filter.
+Oil change and new cabin filter
 
 Labor:
-1 hours x $95.00 = $95.00
+1 hour x $95.00 = $95.00
 
 Parts:
-7 x Engine oil 5W-30 (quart) @ $8.49 = $59.43
+7 x Engine oil 5W-30 @ $8.49 = $59.43
 1 x Cabin air filter @ $19.95 = $19.95
 Parts total: $79.38
 

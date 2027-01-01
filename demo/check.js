@@ -16,7 +16,7 @@ const ALIGNMENT = { work_order: 'RO-1044', technician: 'Sam Rivera', customer: '
 // Worked out by hand: hours x $95, each part line rounded to the cent.
 const BILLS = {
   RO1042: { labor: 237.5, parts: 191.99, total: 429.49 },
-  RO1043: { labor: 71.25, parts: 79.38, total: 150.63 },
+  RO1043: { labor: 95, parts: 79.38, total: 174.38 },
   RO1044: { labor: 118.75, parts: 0, total: 118.75 },
 };
 
@@ -36,6 +36,7 @@ async function main() {
 
   say('Waiting for n8n to start');
   if (!await until(240, async () => (await (await fetch(FORM)).text()).includes('Work order number'))) throw new Error('The form did not open within 4 minutes');
+  await sleep(5); // n8n shows the form a moment before it accepts answers
 
   const oilScreen = await send('RO-1043 sent without labor hours and without one quantity', OIL);
   const brakesSent = Date.now();
@@ -57,7 +58,7 @@ async function main() {
 
   const link = /http:\S+/.exec(reminder?.text ?? '')?.[0];
   const typed = link ? Object.fromEntries(new URL(link).searchParams) : OIL;
-  await send('RO-1043 completed from the link in the reminder', { ...typed, labor_hours: 0.75, qty_2: 1 });
+  await send('RO-1043 completed from the link in the reminder', { ...typed, labor_hours: 1, qty_2: 1 });
   await send('RO-1044 sent, complete, no parts', ALIGNMENT);
   say('Waiting for the 2-minute timer');
   await draftFor('RO1043');
@@ -89,6 +90,11 @@ async function main() {
     /Labor hours/.test(oilScreen) && /Part 2 \(Cabin air filter\): quantity/.test(oilScreen)
       && reminder?.to[0] === 'alex@example.com' && /Labor hours/.test(reminder.text) && /Part 2 \(Cabin air filter\): quantity/.test(reminder.text),
     reminder ? `Email to ${reminder.to[0]}` : 'No reminder email');
+  // Email programs may end a link at a bracket or quote, so the link must not contain any. OIL has a part name with brackets.
+  const wanted = Object.entries(OIL).filter(([name, v]) => typed[name] !== String(v)).map(([name]) => name);
+  const risky = [...new Set(link?.match(/[^\w\-.~:/?&=%]/g) ?? [])].join(' ');
+  check('link-whole', 'The link in the reminder works as a whole, also when a part name has brackets', link && !wanted.length && !risky,
+    !link ? 'No link' : risky ? `Could be cut off at: ${risky}` : wanted.length ? `Not filled in: ${wanted.join(', ')}` : 'All details that were sent are in the link');
   check('incomplete-on-hold', 'An incomplete job is not in the ready list', hold.Status === 'MISSING INFO' && hold['Total before tax'] === '',
     `RO1043: ${hold.Status ?? 'no row'}`);
   check('incomplete-no-draft', 'An incomplete job gets no invoice draft', brakesDraft && early === 0,
@@ -97,6 +103,8 @@ async function main() {
     link && rowsOf(s, 'RO1043')[0]?.Status === 'READY TO INVOICE' && draftsOf(s, 'RO1043').length === 1, `RO1043: ${rowsOf(s, 'RO1043')[0]?.Status ?? 'no row'}`);
   check('draft-ready', 'The invoice draft is addressed to the customer and ready within 3 minutes',
     brakesDraft && draftSeconds <= 180 && brakesDraft.to.includes(BRAKES.customer_email), draftSeconds === null ? 'No draft' : `RO1042 after ${draftSeconds} s`);
+  const labor = ['RO1042', 'RO1043'].map((wo) => /^.* hours? x .*$/m.exec(draftsOf(s, wo)[0]?.body ?? '')?.[0].trim() ?? 'none');
+  check('hour-wording', 'The draft says "1 hour" and "2.5 hours"', labor[0].startsWith('2.5 hours x ') && labor[1].startsWith('1 hour x '), labor.join('; '));
   check('one-row-per-job', 'Sending a form again does not add a row', Object.keys(BILLS).every((wo) => rowsOf(s, wo).length === 1), perJob(s, rowsOf));
   check('one-draft-per-job', 'Sending a form again, or waiting longer, does not make a second draft',
     timerRan && Object.keys(BILLS).every((wo) => draftsOf(s, wo).length === 1), perJob(s, draftsOf) + (timerRan ? '' : ' (the timer did not run)'));

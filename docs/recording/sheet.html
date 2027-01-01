@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Office sheet</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23188038'/><path d='M4 5h8M4 8h8M4 11h8M8 4v8' stroke='white' stroke-width='1.3'/></svg>">
+<style>
+body{margin:0;font:14px Roboto,Arial,sans-serif;color:#202124;background:#fff}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #dadce0}
+header b{font-size:19px;font-weight:500}header span{margin-left:auto;color:#5f6368}
+i{width:22px;height:22px;border-radius:4px;background:#188038}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th,td{border:1px solid #dadce0;padding:8px;vertical-align:top;text-align:left;overflow-wrap:break-word;line-height:1.4;white-space:pre-line}
+thead tr:first-child th{background:#f8f9fa;text-align:center;font-weight:400;color:#5f6368;padding:4px}
+thead tr+tr th{background:#e6f4ea;font-weight:600}
+td:first-child,th:first-child{background:#f8f9fa;text-align:center;color:#5f6368;padding:8px 2px}
+.n{text-align:right}td{transition:background 2.5s}tr.new td:not(:first-child){background:#fff3bf;transition:none}
+em{font-style:normal;font-weight:600;font-size:12.5px;padding:3px 7px;border-radius:10px;display:inline-block}
+.ok{background:#ceead6;color:#0d652d}.hold{background:#fce0b8;color:#8a4600}
+</style>
+<header><i></i><b>Office sheet: finished jobs</b><span id="from"></span></header>
+<table><thead></thead><tbody></tbody></table>
+<script>
+// Column letter, heading, width. The sheet has 20 columns; the ones in between are not shown here.
+const show = [['A','Work order',76],['B','Status',150],['C','What is missing',150],['F','Customer',90],['J','Labor hours',58],
+  ['L','Labor amount',72],['M','Parts used',270],['N','Parts amount',72],['O','Total before tax',78],['P','Invoice draft',120]];
+const col = (l) => l.charCodeAt(0) - 65, esc = (s) => String(s ?? '').replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;'));
+const num = ['J','L','N','O'], before = new Map();
+document.querySelector('thead').innerHTML = `<tr><th style="width:26px"></th>${show.map(([l,,w]) => `<th style="width:${w}px">${l}</th>`).join('')}</tr>
+  <tr><th>1</th>${show.map(([,h]) => `<th>${h}</th>`).join('')}</tr>`;
+let first = true;
+async function load() {
+  const s = await (await fetch('/state')).json();
+  document.getElementById('from').textContent = s.real ? 'Read live from Google Sheets (test account)' : 'Local stand-in for Google Sheets';
+  const rows = s.rows.slice(1);
+  document.querySelector('tbody').innerHTML = Array.from({ length: 12 }, (_, i) => {
+    const r = rows[i] || [], key = JSON.stringify(r), old = before.get(i);
+    const fresh = r.length && old !== key && !first;
+    before.set(i, key);
+    return `<tr class="${fresh ? 'new' : ''}"><td>${i + 2}</td>${show.map(([l]) => {
+      const v = esc(r[col(l)]);
+      if (l === 'B' && v) return `<td><em class="${/READY/.test(v) ? 'ok' : 'hold'}">${v}</em></td>`;
+      const money = ['L','N','O'].includes(l) && v !== '' ? Number(v).toFixed(2) : v;
+      return `<td class="${num.includes(l) ? 'n' : ''}">${money}</td>`;
+    }).join('')}</tr>`;
+  }).join('');
+  first = false;
+}
+const tick = () => load().catch(() => {});
+// The recording script sets "watching" to false while another tab is in front, so changes are seen when they are read.
+window.watching = true;
+window.look = (yes) => { window.watching = yes; if (yes) tick(); };
+tick(); setInterval(() => window.watching && tick(), 3500);
+</script></html>

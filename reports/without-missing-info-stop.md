@@ -1,6 +1,6 @@
 # Broken on purpose: missing-info-stop
 
-**FAILED**: 6 of 12 checks passed.
+**FAILED**: 6 of 14 checks passed.
 
 This run used a damaged copy of the workflow to prove that the checks notice. **A failure is the right result here.**
 
@@ -8,7 +8,7 @@ This run used a damaged copy of the workflow to prove that the checks notice. **
 - Checks that must fail: `incomplete-on-hold`, `incomplete-no-draft`
 - Noticed: **yes**
 
-Written by `demo/check.js` on 2026-12-31 21:28 UTC. The checks took 6.4 minutes.
+Written by `demo/check.js` on 2027-01-01 03:50 UTC. The checks took 6.4 minutes.
 n8n 3.7.9 is real. Google Sheets, Gmail and the email inbox are local stand-ins. All data is made up.
 
 ## Checks
@@ -18,10 +18,12 @@ n8n 3.7.9 is real. Google Sheets, Gmail and the email inbox are local stand-ins.
 | pass | The office sheet has a complete row right after sending | RO1042: READY TO INVOICE, saved within 1 s | `row-complete` |
 | **FAIL** | Labor, parts and total are right in the sheet and in the draft | Wrong: RO1043, RO1044 | `amounts-right` |
 | **FAIL** | The technician is told what is missing, on the phone and by email | No reminder email | `incomplete-told` |
+| **FAIL** | The link in the reminder works as a whole, also when a part name has brackets | No link | `link-whole` |
 | **FAIL** | An incomplete job is not in the ready list | RO1043: READY TO INVOICE | `incomplete-on-hold` |
 | **FAIL** | An incomplete job gets no invoice draft | 1 drafts for RO1043 when RO1042 got its draft | `incomplete-no-draft` |
 | **FAIL** | Once completed from the link, the job becomes ready and gets its draft | RO1043: CHECK CHANGE | `completed-later` |
 | pass | The invoice draft is addressed to the customer and ready within 3 minutes | RO1042 after 118 s | `draft-ready` |
+| **FAIL** | The draft says "1 hour" and "2.5 hours" | 2.5 hours x $95.00 = $237.50; hours x $95.00 = $0.00 | `hour-wording` |
 | pass | Sending a form again does not add a row | RO1042: 1, RO1043: 1, RO1044: 1 | `one-row-per-job` |
 | **FAIL** | Sending a form again, or waiting longer, does not make a second draft | RO1042: 1, RO1043: 1, RO1044: 0 | `one-draft-per-job` |
 | pass | A changed repeat is left for the office to decide | RO1044: CHECK CHANGE | `change-flagged` |
@@ -59,4 +61,4 @@ n8n 3.7.9 is real. Google Sheets, Gmail and the email inbox are local stand-ins.
 
 None.
 
-Workflow file tested: `workflow/job-to-invoice.json`, SHA-256 `9fc83dc507c90d2a875d97d1e8396834312eb589f8c01e6beea260a6db9eb6a8`
+Workflow file tested: `workflow/job-to-invoice.json`, SHA-256 `1e54e06abfe5d9b4c45d722c82a492fabb9cec3e3e175e24080b5cf4104746fb`

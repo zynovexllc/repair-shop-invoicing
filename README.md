@@ -6,13 +6,13 @@
 
 A technician fills in one form on a phone. A minute or two later the office has a complete row in its Google Sheet and an invoice email waiting in Gmail Drafts. A person reads the draft and presses Send.
 
-https://github.com/user-attachments/assets/00d5349b-b4e9-45b3-9450-ab00593fe20a
-
-*Two-minute screen recording with English captions; waiting time is cut. The form runs in real n8n, and the sheet and the drafts are read back live from Google Sheets and Gmail. [Video file](docs/demo.mp4).*
-
 Built with [n8n](https://n8n.io), Google Sheets and Gmail.
 
-![The form, the office sheet, the Gmail drafts and the reminder email](docs/overview.png)
+https://github.com/user-attachments/assets/00d5349b-b4e9-45b3-9450-ab00593fe20a
+
+*Two-minute screen recording with English captions; waiting and some typing are cut or sped up. The form runs in real n8n, and the sheet and the drafts are read live from Google Sheets and Gmail. [Video file](docs/demo.mp4).*
+
+![The form being filled in, the run in n8n with every step green, the new row, and the invoice draft](docs/overview.png)
 
 ## See it work: one command
 
@@ -24,7 +24,7 @@ You only need [Docker](https://docs.docker.com/get-docker/) (on Windows, run it 
 
 It starts a real n8n, imports the workflow, sends 7 forms, waits for the real timer, checks the results and prints `PASSED` or `FAILED`. Allow about 10 minutes. Google Sheets, Gmail and the email inbox are local stand-ins here; [the test with real Google accounts](#what-was-real-in-the-test-and-what-was-not) was done separately.
 
-The demo writes its own report. The latest one: [12 of 12 checks passed](reports/demo.md#checks), [3 jobs, 3 rows, 3 invoice drafts, 0 sent](reports/demo.md#measured).
+The demo writes its own report. The latest one: [14 of 14 checks passed](reports/demo.md#checks), [3 jobs, 3 rows, 3 invoice drafts, 0 sent](reports/demo.md#measured).
 
 ### Would the checks notice a mistake?
 
@@ -33,7 +33,7 @@ Yes. We removed one protection at a time and ran the same checks again:
 | Removed on purpose | What went wrong | Report |
 |---|---|---|
 | Recognising a form that was sent before | One job got 4 rows and 6 invoice drafts | [FAILED, as it should](reports/without-duplicate-guard.md) |
-| Holding back forms with missing details | An incomplete job got an invoice draft for $59.43 instead of $150.63 | [FAILED, as it should](reports/without-missing-info-stop.md) |
+| Holding back forms with missing details | An incomplete job got an invoice draft for $59.43 instead of $174.38 | [FAILED, as it should](reports/without-missing-info-stop.md) |
 | Remembering that a draft was already made | One job got 3 invoice drafts | [FAILED, as it should](reports/without-draft-memory.md) |
 
 Try one yourself: `./demo.sh --without duplicate-guard`. GitHub runs the demo and all three of these on every change.
@@ -53,7 +53,7 @@ In many repair shops the work order and parts list reach the office days after t
 
 When something is missing:
 
-![The phone lists what is missing, the row is on hold, and the technician gets an email](docs/missing-info.png)
+![The form lists what is missing, the row is on hold, the technician gets an email, and its link opens the form already filled in](docs/missing-info.png)
 
 ### Example
 
@@ -123,11 +123,11 @@ With Node.js 20 or newer:
 node --test
 ```
 
-This runs the workflow's own billing step on five cases, including rounding and missing details.
+This runs the workflow's own billing step on six cases, including rounding, missing details and part names with brackets.
 
 ## What was real in the test, and what was not
 
-There were two kinds of test, on the same workflow file.
+There were two kinds of test. Most runs with real Google accounts were made before two small text corrections to the workflow (the reminder link, and "1 hour" in the draft). The run in the video and the demo reports use the current file.
 
 | Part | Test with real Google accounts, and the video | One-command demo |
 |---|---|---|
@@ -135,11 +135,11 @@ There were two kinds of test, on the same workflow file.
 | Google Sheets | Real, on a test account | **Stand-in**: a small local program that answers like Google Sheets |
 | Gmail drafts | Real, on a test account. The test account could not send | **Stand-in**: the same local program |
 | Reminder and office emails | **Stand-in**: Mailpit, a local test inbox. No real email was delivered | **Stand-in**: Mailpit |
-| Phone | **Stand-in**: a phone-sized browser window, not a physical phone | **Stand-in**: a script sends what the form page would send |
+| Phone | **Stand-in**: a phone-sized browser window in the tests, a normal desktop browser window in the video. No physical phone | **Stand-in**: a script sends what the form page would send |
 | Service failures | Caused on purpose between n8n and Google | Not tested here |
-| Office screen in the video | A simple page showing data read back from the real sheet and Gmail | None |
+| "Office sheet" and "Invoice drafts" tabs in the video | Simple pages showing data read from the real sheet and Gmail, not the Google pages themselves | None |
 
-The results with real Google accounts, including [20 drafts made and 0 sent](evidence/gmail-drafts.csv), are in [evidence](evidence/README.md). The demo results are in [reports](reports/demo.md). Both used n8n 3.7.9.
+The results with real Google accounts, including [26 drafts made and 0 sent](evidence/gmail-drafts.csv), are in [evidence](evidence/README.md). The demo results are in [reports](reports/demo.md). Both used n8n 3.7.9.
 
 ## Limits
 
@@ -161,6 +161,6 @@ The results with real Google accounts, including [20 drafts made and 0 sent](evi
 | `.github/workflows/test.yml` | Runs everything on GitHub |
 | `tests/` | Arithmetic checks |
 | `evidence/` | Results from the run with real Google accounts |
-| `docs/` | Video and pictures |
+| `docs/` | Video and pictures. `docs/recording/` is the script that [made the video](docs/recording/README.md) |
 
 MIT license. Copyright Zynovex LLC.

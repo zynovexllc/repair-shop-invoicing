@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Invoice drafts</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect y='2' width='16' height='12' rx='2' fill='%23c5221f'/><path d='M1 4l7 5 7-5' stroke='white' stroke-width='1.5' fill='none'/></svg>">
+<style>
+body{margin:0;font:15px Roboto,Arial,sans-serif;color:#202124;background:#f6f8fc}
+header{display:flex;align-items:center;gap:12px;padding:12px 18px}header b{font-size:19px;font-weight:500}header span{margin-left:auto;color:#5f6368}
+i{width:24px;height:18px;border-radius:3px;background:#c5221f}
+main{display:flex;gap:12px;padding:0 14px}section{background:#fff;border-radius:12px;box-sizing:border-box}
+#list{width:420px;padding:8px 0;align-self:flex-start}#mail{flex:1;padding:16px 24px;min-height:420px}
+.d{padding:12px 18px;border-bottom:1px solid #eceff1;cursor:pointer;line-height:1.5}.d:last-child{border:0}.d:hover{background:#f2f6fc}.d.on{background:#d3e3fd}
+.d u{text-decoration:none;color:#c5221f;font-weight:600}.d small,.to{color:#5f6368;font-size:14px}
+h2{font-size:20px;font-weight:500;margin:0 0 6px}pre{font:inherit;white-space:pre-wrap;line-height:1.4;margin:10px 0 0}.none{color:#5f6368;padding:12px 18px}
+</style>
+<header><i></i><b>Invoice drafts</b><span id="from"></span></header>
+<main><section id="list"></section><section id="mail"></section></main>
+<script>
+const esc = (s) => String(s ?? '').replace(/[<&]/g, (c) => (c === '<' ? '&lt;' : '&amp;'));
+let open = null, drafts = [], drawn = '';
+function draw() {
+  const now = JSON.stringify([drafts, open]);
+  if (now === drawn) return;
+  drawn = now;
+  document.getElementById('list').innerHTML = drafts.map((d) => `<div class="d ${d.id === open ? 'on' : ''}" data-id="${esc(d.id)}">
+    <u>Draft</u> &nbsp;${esc(d.to)}<br><small>${esc(d.subject)}</small></div>`).join('') || '<div class="none">No drafts yet</div>';
+  const d = drafts.find((x) => x.id === open);
+  document.getElementById('mail').innerHTML = d ? `<h2>${esc(d.subject)}</h2><div class="to">To: ${esc(d.to)} &nbsp;·&nbsp; Draft, not sent</div><pre>${esc(d.body.trim())}</pre>` : '';
+}
+document.getElementById('list').onclick = (e) => { const d = e.target.closest('.d'); if (d) { open = d.dataset.id; draw(); } };
+async function load() {
+  const s = await (await fetch('/state')).json();
+  document.getElementById('from').textContent = s.real ? 'Read live from Gmail Drafts (test account)' : 'Local stand-in for Gmail';
+  drafts = s.drafts; draw();
+}
+const tick = () => load().catch(() => {});
+window.watching = true;
+window.look = (yes) => { window.watching = yes; if (yes) tick(); };
+tick(); setInterval(() => window.watching && tick(), 3500);
+</script></html>

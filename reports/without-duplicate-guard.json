@@ -28,6 +28,12 @@
       "found": "Email to alex@example.com"
     },
     {
+      "id": "link-whole",
+      "title": "The link in the reminder works as a whole, also when a part name has brackets",
+      "ok": true,
+      "found": "All details that were sent are in the link"
+    },
+    {
       "id": "incomplete-on-hold",
       "title": "An incomplete job is not in the ready list",
       "ok": true,
@@ -49,7 +55,13 @@
       "id": "draft-ready",
       "title": "The invoice draft is addressed to the customer and ready within 3 minutes",
       "ok": true,
-      "found": "RO1042 after 98 s"
+      "found": "RO1042 after 118 s"
+    },
+    {
+      "id": "hour-wording",
+      "title": "The draft says \"1 hour\" and \"2.5 hours\"",
+      "ok": true,
+      "found": "2.5 hours x $95.00 = $237.50; 1 hour x $95.00 = $95.00"
     },
     {
       "id": "one-row-per-job",
@@ -88,7 +100,7 @@
     "Invoice drafts": 10,
     "Invoices sent": 0,
     "Seconds from sending RO-1042 to its row": 1,
-    "Seconds from sending RO-1042 to its draft": 98,
+    "Seconds from sending RO-1042 to its draft": 118,
     "Calls to the pretend Google": 121
   }
 }
